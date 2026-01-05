@@ -7,7 +7,6 @@
     @case('hidden')
     @case('text')
     @case('email')
-    @case('password')
     @case('number')
         <v-field
             v-slot="{ field, errors }"
@@ -21,6 +20,34 @@
                 :class="[errors.length ? 'border !border-red-600 hover:border-red-600' : '']"
                 {{ $attributes->except(['value', ':value', 'v-model', 'rules', ':rules', 'label', ':label'])->merge(['class' => 'w-full rounded-md border px-3 py-2.5 text-sm text-gray-600 transition-all hover:border-gray-400 focus:border-gray-400 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-gray-400 dark:focus:border-gray-400']) }}
             />
+        </v-field>
+
+        @break
+
+    @case('password')
+        <v-field
+            v-slot="{ field, errors }"
+            {{ $attributes->only(['name', ':name', 'value', ':value', 'v-model', 'rules', ':rules', 'label', ':label']) }}
+            name="{{ $name }}"
+        >
+            <div class="relative">
+                <input
+                    type="password"
+                    name="{{ $name }}"
+                    v-bind="field"
+                    :class="[errors.length ? 'border !border-red-600 hover:border-red-600' : '']"
+                    {{ $attributes->except(['value', ':value', 'v-model', 'rules', ':rules', 'label', ':label'])->merge(['class' => 'w-full rounded-md border px-3 py-2.5 text-sm text-gray-600 transition-all hover:border-gray-400 focus:border-gray-400 dark:border-gray-800 dark:bg-gray-900 dark:text-gray-300 dark:hover:border-gray-400 dark:focus:border-gray-400 ltr:pr-10 rtl:pl-10']) }}
+                />
+
+                <span
+                    class="icon-view absolute top-1/2 -translate-y-1/2 cursor-pointer text-2xl ltr:right-2 rtl:left-2"
+                    onclick="this.previousElementSibling.type = this.previousElementSibling.type === 'password' ? 'text' : 'password'; this.classList.toggle('icon-view'); this.classList.toggle('icon-view-close');"
+                    role="button"
+                    tabindex="0"
+                    aria-label="@lang('admin::app.components.form.control-group.control.toggle-password')"
+                    onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); this.click(); }"
+                ></span>
+            </div>
         </v-field>
 
         @break

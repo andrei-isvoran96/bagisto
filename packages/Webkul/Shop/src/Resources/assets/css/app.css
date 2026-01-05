@@ -160,6 +160,22 @@ img.lazy {
         content: "\e918";
     }
 
+    .icon-eye-hide:before {
+        content: "\e918";
+        position: relative;
+    }
+
+    .icon-eye-hide:after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 2px;
+        height: 100%;
+        background-color: currentColor;
+        transform: translate(-50%, -50%) rotate(45deg);
+    }
+
     .icon-filter-1:before {
         content: "\e919";
     }

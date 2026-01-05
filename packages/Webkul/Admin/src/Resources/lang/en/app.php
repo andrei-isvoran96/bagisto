@@ -4631,6 +4631,14 @@ return [
     ],
 
     'components' => [
+        'form' => [
+            'control-group' => [
+                'control' => [
+                    'toggle-password' => 'Toggle Password Visibility',
+                ],
+            ],
+        ],
+
         'layouts' => [
             'header' => [
                 'account-title' => 'Account',

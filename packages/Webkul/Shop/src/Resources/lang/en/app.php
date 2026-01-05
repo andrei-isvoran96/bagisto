@@ -473,6 +473,14 @@ return [
             'default-toggle' => 'Default Toggle',
         ],
 
+        'form' => [
+            'control-group' => [
+                'control' => [
+                    'toggle-password' => 'Toggle Password Visibility',
+                ],
+            ],
+        ],
+
         'media' => [
             'index' => [
                 'add-attachments' => 'Add attachments',
